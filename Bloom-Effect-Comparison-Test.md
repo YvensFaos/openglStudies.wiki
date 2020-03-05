@@ -13,7 +13,7 @@ Finally, the scene setup, such as the number of lights and the number of models 
 
 ***
 
-This prototype was built based on [one tutorial](https://learnopengl.com/Advanced-Lighting/Bloom) from the Learn OpenGL website, [one video](https://www.youtube.com/watch?v=LyoSSoYyfVU) from ThinMatrix Channel and built on my in-house Rendering Engine, [AnEngine](https://github.com/YvensFaos/openglStudies/tree/master/renderingEngine). The source code is available [here](https://github.com/YvensFaos/openglStudies/tree/master/bloomEffect).
+This prototype was built based on [one tutorial](https://learnopengl.com/Advanced-Lighting/Bloom) from the Learn OpenGL website, [Chapter 5](https://www.amazon.de/dp/1782167021/ref=sr_1_4?keywords=opengl+4+shading+cookbook&qid=1583397317&sr=8-4) from Wolff, D., OpenGL 4 shading language cookbook 2nd Edition (2013), [one video](https://www.youtube.com/watch?v=LyoSSoYyfVU) from ThinMatrix Channel and built on my in-house Rendering Engine, [AnEngine](https://github.com/YvensFaos/openglStudies/tree/master/renderingEngine). The source code is available [here](https://github.com/YvensFaos/openglStudies/tree/master/bloomEffect).
 
 ***
 
@@ -44,6 +44,19 @@ The image above shows the visual difference of selected tests with the combinati
 As a recommendation, the combination of Downsampling 1/4 and 4 Blur Passes seems to give the best visual results while achieving an average of 220 FPS. This case will be henceforth **named D1/4BP4**.
 
 
-
 ## Comparing Gaussian Area with D1/4BP4.
+
+The Gaussian Blur used by the Bloom Effect is a 2D function that uses weights to calculate the contribution of the nearby pixels to the pixel being blurred. Its formula requires a parameter σ that controls the width of the Gaussian Curve. It also requires a certain area to be covered per pixel to be determined. This area will be henceforth called the Sampling Area. 
+
+In other terms, the sampling area defines how many pixels surrounding a certain pixel will be used to calculate the blur, while the σ is used by the formula to calculate the influence of each surrounding pixel.
+
+For the tests in the first section, σ = 2.0 and the Sampling area S was 10. The image below shows the FPS comparison using different values for S.
+
+![](https://github.com/YvensFaos/openglStudies/blob/master/wiki/images/bloom%20chart%20gaussian%20sampling.png?raw=true)
+
+The small difference between results from S = 1 until S = 16 shows that there is little to no impact in the FPS while changing the Sampling Area. It is probably due to the number of pixels being used in the calculation to still be fairly low. For instance, S = 16 uses 256 pixels per pixel calculation. However, as S increases beyond that point, for example for S = 32 (1024 pixels). As a matter of example, using S = 128 resulted in an average of 150 FPS. That would be equivalent to using D1/2BP2.
+
+In terms of visual difference, since σ = 2.0, after S = 10, the additional contribution of nearby pixels added by increasing S does not affect the final result. In order to allow their contribution, a higher value of σ should be used.
+
+The image below shows the difference 
 
