@@ -54,9 +54,8 @@ For the tests in the first section, σ = 2.0 and the Sampling area S was 10. The
 
 ![](https://github.com/YvensFaos/openglStudies/blob/master/wiki/images/bloom%20chart%20gaussian%20sampling.png?raw=true)
 
+### Analysis
+
 The small difference between results from S = 1 until S = 16 shows that there is little to no impact in the FPS while changing the Sampling Area. It is probably due to the number of pixels being used in the calculation to still be fairly low. For instance, S = 16 uses 256 pixels per pixel calculation. However, as S increases beyond that point, for example for S = 32 (1024 pixels). As a matter of example, using S = 128 resulted in an average of 150 FPS. That would be equivalent to using D1/2BP2.
 
 In terms of visual difference, since σ = 2.0, after S = 10, the additional contribution of nearby pixels added by increasing S does not affect the final result. In order to allow their contribution, a higher value of σ should be used.
-
-The image below shows the difference 
-
