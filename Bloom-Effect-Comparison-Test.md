@@ -11,13 +11,15 @@ The Gaussian Blur used is determined by a sampling area in the image. Its size i
 
 Finally, the scene setup, such as the number of lights and the number of models as a significant cost to the total rendering time.
 
-***
-
 This prototype was built based on [one tutorial](https://learnopengl.com/Advanced-Lighting/Bloom) from the Learn OpenGL website, [Chapter 5](https://www.amazon.de/dp/1782167021/ref=sr_1_4?keywords=opengl+4+shading+cookbook&qid=1583397317&sr=8-4) from Wolff, D., OpenGL 4 shading language cookbook 2nd Edition (2013), [one video](https://www.youtube.com/watch?v=LyoSSoYyfVU) from ThinMatrix Channel and built on my in-house Rendering Engine, [AnEngine](https://github.com/YvensFaos/openglStudies/tree/master/renderingEngine). The source code is available [here](https://github.com/YvensFaos/openglStudies/tree/master/bloomEffect).
 
-***
+**Evaluation Proposal:** Implement bloom in OpenGL and compare the FPS using different parameters for its properties and scene setup.
 
-Evaluation Proposal: Implement bloom in OpenGL and compare the FPS using different parameters for its properties and scene setup.
+**Relevance:** Bloom effect is widely used in modern games and simulations to improve their level of realism (Mikhaylyuk, M. V., Timokhin, P. Y., & Torgashev, M. A. (2015).). It has been used since the early 2000s, in games such as Splinter Cell and Project Gotham (Real-Time Glow. (2004, May 26)), up to the new render pipeline in Unity 3D (Unity 3D Manual - Bloom).
+
+* Mikhaylyuk, M. V., Timokhin, P. Y., & Torgashev, M. A. (2015). The method of real-time implementation of tone mapping and bloom effect. Programming and Computer Software, 41(5), 289-294.
+* Gamasutra. Real-Time Glow. (2004, May 26). Retrieved March 8, 2020, from https://www.gamasutra.com/view/feature/2107/realtime_glow.php
+* Unity 3D Manual - Bloom. (2019, February 24). Retrieved from https://docs.unity3d.com/Manual/PostProcessing-Bloom.html
 
 ## Comparing Downsampling and Blur Passes
 
